@@ -1,2 +1,5 @@
-/* Defines if Exiv2::DecodeParams exists */
-#cmakedefine01 HAVE_EXIV2_DECODE_PARAMS
+/* Defines if Exiv2::DecodeParams can be constructed from a number */
+#cmakedefine01 HAVE_EXIV2_DECODE_PARAMS_WITH_SIZET
+
+/* Defines if Exiv2::DecodeParams can be constructed from Exiv2::RecursionLimit */
+#cmakedefine01 HAVE_EXIV2_DECODE_PARAMS_WITH_RECURSION_LIMIT

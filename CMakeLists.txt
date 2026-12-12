@@ -106,7 +106,14 @@ check_cxx_source_compiles("
         Exiv2::DecodeParams dp(1000);
         return 0;
     }
-" HAVE_EXIV2_DECODE_PARAMS)
+" HAVE_EXIV2_DECODE_PARAMS_WITH_SIZET)
+check_cxx_source_compiles("
+    #include <exiv2/exif.hpp>
+    int main() {
+        Exiv2::DecodeParams dp(Exiv2::RecursionLimit(1000));
+        return 0;
+    }
+" HAVE_EXIV2_DECODE_PARAMS_WITH_RECURSION_LIMIT)
 unset(CMAKE_REQUIRED_LIBRARIES)
 
 ############## Targets #########################

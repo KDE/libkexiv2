@@ -131,10 +131,14 @@ bool KExiv2::setExif(const QByteArray& data) const
     {
         if (!data.isEmpty())
         {
-#if HAVE_EXIV2_DECODE_PARAMS
+#if HAVE_EXIV2_DECODE_PARAMS_WITH_SIZET || HAVE_EXIV2_DECODE_PARAMS_WITH_RECURSION_LIMIT
             // 1000 is the internal default max_recursion_depth used by Exiv2:
             // https://github.com/Exiv2/exiv2/blob/60d59d6796a2cde2fe58a6e5cd0ef0040085965a/src/image.cpp#L890
+#if HAVE_EXIV2_DECODE_PARAMS_WITH_RECURSION_LIMIT
+            const Exiv2::DecodeParams dp(Exiv2::RecursionLimit(1000));
+#else
             const Exiv2::DecodeParams dp(1000);
+#endif
             Exiv2::ExifParser::decode(d->exifMetadata(), (const Exiv2::byte*)data.data(), data.size(), dp);
 #else
             Exiv2::ExifParser::decode(d->exifMetadata(), (const Exiv2::byte*)data.data(), data.size());
